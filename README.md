@@ -45,9 +45,12 @@ echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
 ```
 
 ## Savunma ve Önlemler 
+*Not: Gerçek saldırı senaryolarında saldırganlar zararsız bir program olan notepad'i açmak yerine uzaktaki bir sunucuya ters bağlantı kuran veya bellek üzerinde zararlı kod çalıştıran yükler enjekte edebilirler. Bu tür donanım tabanlı saldırılara karşı aşağıdaki önlemler alınmalıdır.*
+
 * **USB Cihaz Kontrolü:** Bilinmeyen VID/PID değerine sahip HID cihazlarının sisteme bağlanması GPO ve EDR üzerinden kısıtlanmalıdır.
-* **Kısayol Kısıtlaması:** Standart kullanıcılar için 'Win + R' (çalıştır) iletişim kutusu Grup ilkesi ile devre dışı bırakılabilir.
-* **Loglama:** PowerShell script Block Logging (Event ID 4104) aktif edilerek '-enc' parametreli şüpheli işlemler izlenmelidir.
+* **Kısayol Kısıtlaması:** Standart kullanıcılar için `Win + R` (çalıştır) iletişim kutusu Grup ilkesi ile devre dışı bırakılabilir.
+* **AMSI ve Loglama:** Antimalware Scan Interface (AMSI) her zaman aktif tutulmalı ve PowerShell Script Block Logging (Event ID 4104) açılarak -enc parametreli şüpheli işlemler SIEM üzerinden izlenmelidir.
+* **Fiziksel Güvenlik:** Kurumsal sistemlerde kullanılmayan açık USB portları fiziksel olarak kapatılmalı ve bilgisayar başından ayrılırken ekran mutlaka kilitlenmelidir.
 
 
 
