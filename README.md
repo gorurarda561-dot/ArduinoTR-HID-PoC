@@ -11,7 +11,6 @@ Bu projede hem tuş kombinasyonlarını Türkçe düzene göre eşleştiren 'typ
 ## Donanım
 
 ![Donanım 1](images/Pro_micro.png)
-![Donanım 2](images/Pro_micro1.png)
 
 ## Çalışma Mantığı 
 1. Kart bilgisayara kendini klavye olarak tanıtıp bağlandıktan sonra sürücülerin tanıması için kısa bir süre (4 saniye) bekler.
