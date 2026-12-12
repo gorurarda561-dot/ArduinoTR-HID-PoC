@@ -19,12 +19,30 @@ Bu projede hem tuş kombinasyonlarını Türkçe düzene göre eşleştiren 'typ
 
 *Not: Etik ve güvenlik kuralları gereği depodaki kod yalnızca mekanizmayı doğrulayan zararsız bir komut ('start-Process notepad') içerir.*
 
-## Base64 (UTF-16LE) Komut Üretimi 
+## Base64 (UTF-16LE) Komut Üretimi ve Doğrulama 
 Test amaçlı kendi komutunuzu PowerShell '-enc' parametresine uygun formata çevirmek için:
 
+**Linux Terminal:**
+```bash
+echo -n "Start-Process notepad" | iconv -t UTF-16LE | base64 -w 0
+```
+
+**Windows PowerShell:**
 ```powershell
 $cmd = 'Start-Process notepad'
 [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmd))
+```
+
+### Mevcut Base64 yükünün içeriğini çözüp doğrulamak için:
+
+**Linux Terminal:**
+```bash
+echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
+```
+
+**Windows PoweShell:**
+```powershell
+[System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String("<BASE64_PAYLOAD>"))
 ```
 
 ## Savunma ve Önlemler 
