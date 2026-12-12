@@ -17,7 +17,7 @@ Standart Arduino Keyboard.h kütüphanesi yalnızca US-EN düzenini desteklediğ
 2. 'Win + R' kısayolu ile çalıştır penceresini açıp PowerShell başlatır.
 3. Flash bellekte ('PROGMEM') tutulan Base64 komutunu Türkçe klavye filtrelemesinden geçirerek çalıştırır.
 
-*Not: Etik ve güvenlik kuralları gereği depodaki kod yalnızca mekanizmayı doğrulayan zararsız bir komut ('start-Process notepad') içerir.*
+*Not: Etik ve güvenlik kuralları gereği depodaki kod yalnızca mekanizmayı doğrulayan zararsız bir komut (`start-Process notepad`) içerir.*
 
 ## Base64 (UTF-16LE) Komut Üretimi ve Doğrulama 
 Test amaçlı kendi komutunuzu PowerShell '-enc' parametresine uygun formata çevirmek için:
@@ -37,7 +37,7 @@ $cmd = 'Start-Process notepad'
 
 **Linux Terminal:**
 ```bash
-echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
+echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16LE
 ```
 
 **Windows PowerShell:**
@@ -54,9 +54,9 @@ echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
 * **Fiziksel Güvenlik:** Kurumsal sistemlerde kullanılmayan açık USB portları fiziksel olarak kapatılmalı ve bilgisayar başından ayrılırken ekran mutlaka kilitlenmelidir.
 
 ## Teknik Terimler Sözlüğü 
-* **ATmega32U4:** Dahili USB haberleşme birimine sahip mkrodenetleyicidir. Harici bir dönüştürücüye ihtiyaç duymadan Arduino'nun bilgisayara doğrudan klavye veya fare (HID) olarak tanıtılmasını sağlar.
+* **ATmega32U4:** Dahili USB haberleşme birimine sahip mikrodenetleyicidir. Harici bir dönüştürücüye ihtiyaç duymadan Arduino'nun bilgisayara doğrudan klavye veya fare (HID) olarak tanıtılmasını sağlar.
 * **HID (Human Interface Device):** Klavye, fare ve oyun kolu gibi insan-bilgisayar etkileşimini sağlayan standart USB cihaz protokolüdür.
-* **PoC (Proof of Concept):** Kavram kanıtı anlamına gelir. bir güvenlik zafiyetinin veya saldırı mekanizmasının pratikte çalışabildiğini zarar vermeden göstermek için hazırlanan örnek çalışmadır.
+* **PoC (Proof of Concept):** Kavram kanıtı anlamına gelir. Bir güvenlik zafiyetinin veya saldırı mekanizmasının pratikte çalışabildiğini zarar vermeden göstermek için hazırlanan örnek çalışmadır.
 * **SRAM (Static Random-Access Memory):** Mikrodenetleyicinin kod çalışırken değişkenleri ve anlık işlemleri tuttuğu hızlı ama kapasitesi kısıtlı (2.5KB) geçici çalışma belleğidir.
 * **PROGMEM (Program Memory):** Verilerin kısıtlı çalışma belleği (SRAM) yerine mikrodenetleyicinin daha geniş olan kalıcı program belleğinde (Flash - 32 KB) saklanmasını sağlayan yapıdır.
 * **UTF-16LE:** Her karakteri 2 bayt olarak kodlayan metin biçimidir. Windows PowerShell'in -EncodedCommand (-enc) parametresi komutları bu formatta Base64'e çevrilmiş olarak kabul eder.
