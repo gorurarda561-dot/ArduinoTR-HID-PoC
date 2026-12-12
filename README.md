@@ -1,6 +1,48 @@
-# 🛡️ ArduinoTR-HID-PoC
+# ArduinoTR-HID-PoC
 
-> ⚠️ **Yasal Uyarı (Disclaimer):** Bu proje yalnızca siber güvenlik eğitimi, donanım tabanlı HID (Human Interface Device) saldırı vektörlerinin analiz edilmesi ve savunma mekanizmalarının geliştirilmesi amacıyla oluşturulmuştur. İzinsiz sistemlerde kullanılması yasaktır ve tüm sorumluluk kullanıcıya aittir.
+**Uyarı:** Bu proje yalnızca siber güvenlik eğitimi, HID tabanlı vektörleri analiz etme ve savunma mekanizmalarını test etme amacıyla hazırlanmıştır. Yetkisiz sistemlerde kullanılmamalıdır.
 
-## 📌 Proje Hakkında
-Bu proje, **ATmega32U4** mikrodenetleyicisine sahip **Arduino Pro Micro** kartının bilgisayara kendini standart bir USB klavye (HID) olarak tanıtması mantığına dayanır. Temel amacı, donanım tabanlı otomasyon ve tuş vuruşu enjeksiyonu (Keystroke Injection) mekanizmalarını incelemek, **Türkçe Q klavye düzenindeki karakter eşleştirme** sorunlarını çözmek ve sistem yöneticilerine bu saldırılara karşı savunma stratejileri sunmaktır.
+## Genel Bakış 
+ATmega32U4 mikrodenetleyicili **Arduino Pro Micro** kullanarak geliştirdiğim USB-HID kavram kanıtı (PoC) çalışması.
+
+Standart Arduino 'Keyboard.h' kütüphanesi yalnızca US-EN düzenini desteklediği için Türkçe Q sistemlerde özel karakterler hatalı basılıyordu.
+Bu projede hem tuş kombinasyonlarını Türkçe düzene göre eşleştiren 'typeCharTR' yapısını hem de uzun yüklerin mikrodenetleyici belleğini (SRAM) doldurmaması için 'PROGMEM' kullanımını uyguladım.
+
+## Donanım
+
+![Donanım 1](images/Pro_micro.png)
+![Donanım 2](images/Pro_micro1.png)
+
+## Çalışma Mantığı 
+1. Kart bilgisayara kendini klavye olarak tanıtıp bağlandıktan sonra sürücülerin tanıması için kısa bir süre (4 saniye) bekler.
+2. 'Win + R' kısayolu ile çalıştır penceresini açıp PowerShell başlatır.
+3. Flash bellekte ('PROGMEM') tutulan Base64 komutunu Türkçe klavye filtrelemesinden geçirerek çalıştırır.
+
+*Not: Etik ve güvenlik kuralları gereği depodaki kod yalnızca mekanizmayı doğrulayan zararsız bir komut ('start-Process notepad') içerir.*
+
+## Base64 (UTF-16LE) Komut Üretimi 
+Test amaçlı kendi komutunuzu PowerShell '-enc' parametresine uygun formata çevirmek için:
+
+```powershell
+$cmd = 'Start-Process notepad'
+[Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmd))
+```
+
+## Savunma ve Önlemler 
+* **USB Cihaz Kontrolü:** Bilinmeyen VID/PID değerine sahip HID cihazlarının sisteme bağlanması GPO ve EDR üzerinden kısıtlanmalıdır.
+* **Kısayol Kısıtlaması:** Standart kullanıcılar için 'Win + R' (çalıştır) iletişim kutusu Grup ilkesi ile devre dışı bırakılabilir.
+* **Loglama:** PowerShell script Block Logging (Event ID 4104) aktif edilerek '-enc' parametreli şüpheli işlemler izlenmelidir.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
