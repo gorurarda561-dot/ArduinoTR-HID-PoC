@@ -8,6 +8,7 @@ ATmega32U4 mikrodenetleyicili Arduino Pro Micro kullanarak geliştirdiğim USB-H
 Standart Arduino Keyboard.h kütüphanesi yalnızca US-EN düzenini desteklediği için Türkçe Q sistemlerde özel karakterler ($, =, /, {, [, i vb.) hatalı basılıyordu. Bu sorunu aşmak için tuş kombinasyonlarını Türkçe düzene göre eşleştiren typeCharTR yapısını yazdım. Ayrıca uzun Base64 dizilerinin kartın kısıtlı geçici belleğini (SRAM) doldurmaması için verileri kalıcı program belleğinde (PROGMEM) tutacak şekilde optimize ettim.
 
 ## Donanım
+*Projede `Atmega32U4` mikrodenetleyicisine sahip `Arduino Pro Micro (5V / 16Mhz)` geliştirme kartı ve bir adet Micro USB veri kablosu kullanılmıştır.*
 
 ![Donanım 1](images/Pro_micro.png)
 
