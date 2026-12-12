@@ -52,6 +52,15 @@ echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
 * **AMSI ve Loglama:** Antimalware Scan Interface (AMSI) her zaman aktif tutulmalı ve PowerShell Script Block Logging (Event ID 4104) açılarak -enc parametreli şüpheli işlemler SIEM üzerinden izlenmelidir.
 * **Fiziksel Güvenlik:** Kurumsal sistemlerde kullanılmayan açık USB portları fiziksel olarak kapatılmalı ve bilgisayar başından ayrılırken ekran mutlaka kilitlenmelidir.
 
+## Teknik Terimler Sözlüğü 
+* **ATmega32U4:** Dahili USB haberleşme birimine sahip mkrodenetleyicidir. Harici bir dönüştürücüye ihtiyaç duymadan Arduino'nun bilgisayara doğrudan klavye veya fare (HID) olarak tanıtılmasını sağlar.
+* **HID (Human Interface Device):** Klavye, fare ve oyun kolu gibi insan-bilgisayar etkileşimini sağlayan standart USB cihaz protokolüdür.
+* **PoC (Proof of Concept):** Kavram kanıtı anlamına gelir. bir güvenlik zafiyetinin veya saldırı mekanizmasının pratikte çalışabildiğini zarar vermeden göstermek için hazırlanan örnek çalışmadır.
+* **SRAM (Static Random-Access Memory):** Mikrodenetleyicinin kod çalışırken değişkenleri ve anlık işlemleri tuttuğu hızlı ama kapasitesi kısıtlı (2.5KB) geçici çalışma belleğidir.
+* **PROGMEM (Program Memory):** Verilerin kısıtlı çalışma belleği (SRAM) yerine mikrodenetleyicinin daha geniş olan kalıcı program belleğinde (Flash - 32 KB) saklanmasını sağlayan yapıdır.
+* **UTF-16LE:** Her karakteri 2 bayt olarak kodlayan metin biçimidir. Windows PowerShell'in -EncodedCommand (-enc) parametresi komutları bu formatta Base64'e çevrilmiş olarak kabul eder.
+    
+
 
 
 
