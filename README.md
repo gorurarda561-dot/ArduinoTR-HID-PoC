@@ -14,13 +14,13 @@ Standart Arduino Keyboard.h kütüphanesi yalnızca US-EN düzenini desteklediğ
 
 ## Çalışma Mantığı 
 1. Kart bilgisayara kendini klavye olarak tanıtıp bağlandıktan sonra sürücülerin tanıması için kısa bir süre (4 saniye) bekler.
-2. 'Win + R' kısayolu ile çalıştır penceresini açıp PowerShell başlatır.
-3. Flash bellekte ('PROGMEM') tutulan Base64 komutunu Türkçe klavye filtrelemesinden geçirerek çalıştırır.
+2. `Win + R` kısayolu ile çalıştır penceresini açıp PowerShell başlatır.
+3. Flash bellekte (`PROGMEM`) tutulan Base64 komutunu Türkçe klavye filtrelemesinden geçirerek çalıştırır.
 
 *Not: Etik ve güvenlik kuralları gereği depodaki kod yalnızca mekanizmayı doğrulayan zararsız bir komut (`start-Process notepad`) içerir.*
 
 ## Base64 (UTF-16LE) Komut Üretimi ve Doğrulama 
-Test amaçlı kendi komutunuzu PowerShell '-enc' parametresine uygun formata çevirmek için:
+Test amaçlı kendi komutunuzu PowerShell `-enc` parametresine uygun formata çevirmek için:
 
 **Linux Terminal:**
 ```bash
