@@ -3,10 +3,9 @@
 **Uyarı:** Bu proje yalnızca siber güvenlik eğitimi, HID tabanlı vektörleri analiz etme ve savunma mekanizmalarını test etme amacıyla hazırlanmıştır. Yetkisiz sistemlerde kullanılmamalıdır.
 
 ## Genel Bakış 
-ATmega32U4 mikrodenetleyicili **Arduino Pro Micro** kullanarak geliştirdiğim USB-HID kavram kanıtı (PoC) çalışması.
+ATmega32U4 mikrodenetleyicili Arduino Pro Micro kullanarak geliştirdiğim USB-HID kavram kanıtı (PoC) ve güvenlik analizi çalışması. Bu kart, dahili USB haberleşme desteği sayesinde bilgisayara takıldığında kendini standart bir klavye (HID) olarak tanıtıp sistemi kandırabilir. Bu sayede saniyeler içinde Win + R kısayolunu tetikleyerek PowerShell konsolunu başlatabilir ve tanımlanan komutları (payload) sanki kullanıcı yazıyormuş gibi sisteme enjekte edebilir.
 
-Standart Arduino 'Keyboard.h' kütüphanesi yalnızca US-EN düzenini desteklediği için Türkçe Q sistemlerde özel karakterler hatalı basılıyordu.
-Bu projede hem tuş kombinasyonlarını Türkçe düzene göre eşleştiren 'typeCharTR' yapısını hem de uzun yüklerin mikrodenetleyici belleğini (SRAM) doldurmaması için 'PROGMEM' kullanımını uyguladım.
+Standart Arduino Keyboard.h kütüphanesi yalnızca US-EN düzenini desteklediği için Türkçe Q sistemlerde özel karakterler ($, =, /, {, [, i vb.) hatalı basılıyordu. Bu sorunu aşmak için tuş kombinasyonlarını Türkçe düzene göre eşleştiren typeCharTR yapısını yazdım. Ayrıca uzun Base64 dizilerinin kartın kısıtlı geçici belleğini (SRAM) doldurmaması için verileri kalıcı program belleğinde (PROGMEM) tutacak şekilde optimize ettim.
 
 ## Donanım
 
