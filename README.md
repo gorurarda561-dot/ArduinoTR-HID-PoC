@@ -40,7 +40,7 @@ $cmd = 'Start-Process notepad'
 echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16L
 ```
 
-**Windows PoweShell:**
+**Windows PowerShell:**
 ```powershell
 [System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String("<BASE64_PAYLOAD>"))
 ```
