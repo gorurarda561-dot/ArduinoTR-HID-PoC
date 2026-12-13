@@ -60,10 +60,10 @@ echo "<BASE64_PAYLOAD>" | base64 -d | iconv -f UTF-16LE
 * **SRAM (Static Random-Access Memory):** Mikrodenetleyicinin kod çalışırken değişkenleri ve anlık işlemleri tuttuğu hızlı ama kapasitesi kısıtlı (2.5KB) geçici çalışma belleğidir.
 * **PROGMEM (Program Memory):** Verilerin kısıtlı çalışma belleği (SRAM) yerine mikrodenetleyicinin daha geniş olan kalıcı program belleğinde (Flash - 32 KB) saklanmasını sağlayan yapıdır.
 * **UTF-16LE:** Her karakteri 2 bayt olarak kodlayan metin biçimidir. Windows PowerShell'in -EncodedCommand (-enc) parametresi komutları bu formatta Base64'e çevrilmiş olarak kabul eder.
-* **VID / PID (Vendor ID / Produckt ID):** USB cihazların üreticisini (VID) ve modelini (PID) tanımlayan benzersiz kimlik numaralarıdır. Sistem yöneticileri bu numaralar üzerinden cihaz kısıtlaması yapabilir.
+* **VID / PID (Vendor ID / Product ID):** USB cihazların üreticisini (VID) ve modelini (PID) tanımlayan benzersiz kimlik numaralarıdır. Sistem yöneticileri bu numaralar üzerinden cihaz kısıtlaması yapabilir.
 * **GPO (Group Policy Object):** Windows ağlarında yöneticilerin kullanıcı ve bilgisayar ayarlarını (örneğin `Win + R` kısayolunu kapatma veya USB portlarını kısıtlama) merkezi olarak yönetmesini sağlayan ilke aracıdır.
 * **EDR (Endpoint Detection and Response):** Uç noktalardaki (bilgisayar ve sunucular) şüpheli davranışları gerçek zamanlı izleyen, tespit eden ve engelleyen gelişmiş güvenlik yazılımıdır.
-* **Event ID 4104:** Windows Olay Görüntüleyicisi'nde PowerShell üzerinden çalıştrılan kod bloklarının kaydedildiği olay kimliğidir (Script Block Logging). Gizlenmiş (-enc) komutlarını analizinde kritik öneme sahiptir.
+* **Event ID 4104:** Windows Olay Görüntüleyicisi'nde PowerShell üzerinden çalıştırılan kod bloklarının kaydedildiği olay kimliğidir (Script Block Logging). Gizlenmiş (-enc) komutlarının analizinde kritik öneme sahiptir.
 * **SIEM (Security Information and Event Management):** Ağdaki farklı cihaz ve yazılımlardan gelen güvenlik günlüklerini (log) tek merkezde toplayıp analiz eden ve alarm üreten sistemdir.
     
 
